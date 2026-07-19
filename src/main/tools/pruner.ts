@@ -344,7 +344,7 @@ export function pruneToolsForContext(
       description = hint + description;
     }
     if (isToolGated(tool.name)) {
-      description = `[Premium — requires Vessel Premium] ${description}`;
+      description = `[Premium — requires Speedline Browser Premium] ${description}`;
     }
     return description !== tool.description ? { ...tool, description } : tool;
   });

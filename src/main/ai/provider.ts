@@ -151,13 +151,13 @@ export function buildLlamaCppCtxWarning(ctxSize: number | null): string | undefi
     return (
       `Could not detect llama-server context size. ` +
       `Run llama-server with --ctx-size ${LLAMA_CPP_MIN_CTX_TOKENS} minimum ` +
-      `(${LLAMA_CPP_RECOMMENDED_CTX_TOKENS} recommended for Vessel agent loops).`
+      `(${LLAMA_CPP_RECOMMENDED_CTX_TOKENS} recommended for Speedline Browser agent loops).`
     );
   }
 
   if (ctxSize < LLAMA_CPP_MIN_CTX_TOKENS) {
     return (
-      `Detected llama-server ctx-size ${ctxSize}, which is too small for reliable Vessel agent loops. ` +
+      `Detected llama-server ctx-size ${ctxSize}, which is too small for reliable Speedline Browser agent loops. ` +
       `Run llama-server with --ctx-size ${LLAMA_CPP_MIN_CTX_TOKENS} minimum ` +
       `(${LLAMA_CPP_RECOMMENDED_CTX_TOKENS} recommended).`
     );
@@ -166,7 +166,7 @@ export function buildLlamaCppCtxWarning(ctxSize: number | null): string | undefi
   if (ctxSize < LLAMA_CPP_RECOMMENDED_CTX_TOKENS) {
     return (
       `Detected llama-server ctx-size ${ctxSize}. This should work, but ${LLAMA_CPP_RECOMMENDED_CTX_TOKENS} ` +
-      `is recommended for longer Vessel agent runs.`
+      `is recommended for longer Speedline Browser agent runs.`
     );
   }
 
@@ -180,7 +180,7 @@ async function fetchCodexBackendModels(tokens: CodexOAuthTokens): Promise<string
   const headers: Record<string, string> = {
     Authorization: `Bearer ${tokens.accessToken}`,
     originator: "codex_cli_rs",
-    "User-Agent": `codex_cli_rs/${CODEX_CLIENT_VERSION} Vessel`,
+    "User-Agent": `codex_cli_rs/${CODEX_CLIENT_VERSION} Speedline Browser`,
   };
   if (tokens.accountId) {
     headers["ChatGPT-Account-ID"] = tokens.accountId;

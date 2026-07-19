@@ -40,9 +40,9 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
       <div class="settings-callout">
         <div class="settings-callout-title">External Agent Control</div>
         <p class="settings-callout-copy">
-          Vessel is configured to run under an external harness such as Hermes
+          Speedline Browser is configured to run under an external harness such as Hermes
           Agent or OpenClaw. Provider and model selection are not configured
-          inside Vessel.
+          inside Speedline Browser.
         </p>
       </div>
 
@@ -55,7 +55,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
         <div class="settings-callout">
           <div class="settings-callout-title">Start With Free AI</div>
           <p class="settings-callout-copy">
-            Connect OpenRouter and Vessel will use the free model router automatically.
+            Connect OpenRouter and Speedline Browser will use the free model router automatically.
           </p>
           <div class="settings-inline-actions" style="margin-top:12px">
             <button
@@ -155,7 +155,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
                             </button>
                             <p class="settings-hint">
                               Sign in with your ChatGPT Plus or Pro subscription. A
-                              browser tab will open where you'll authorize Vessel.
+                              browser tab will open where you'll authorize Speedline Browser.
                             </p>
                           </div>
                         }
@@ -350,7 +350,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
         </Show>
         <Show when={props.chat.providerId() === "llama_cpp"}>
           <p class="settings-hint">
-            Vessel auto-detects the active model from your configured{" "}
+            Speedline Browser auto-detects the active model from your configured{" "}
             <code>llama-server</code> base URL. For agent loops, run{" "}
             <code>llama-server</code> with <code>--ctx-size 16384</code> minimum
             and <code>32768</code> recommended.
@@ -399,7 +399,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
           spellcheck={false}
         />
         <p class="settings-hint">
-          External harnesses connect to Vessel at{" "}
+          External harnesses connect to Speedline Browser at{" "}
           <code>http://127.0.0.1:&lt;port&gt;/mcp</code>. Changing this value
           restarts the MCP server immediately.
         </p>
@@ -411,7 +411,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
               const result = await window.vessel.settings.regenerateMcpToken();
               setMcpTokenMessage(
                 result
-                  ? "MCP token regenerated. Update any external client config using Vessel's auth file."
+                  ? "MCP token regenerated. Update any external client config using Speedline Browser's auth file."
                   : "MCP server is not running, so no token was regenerated.",
               );
             }}
@@ -428,37 +428,20 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
         <label class="settings-label" for="max-tool-iterations">
           Max Tool Iterations
         </label>
-        <Show
-          when={props.premiumActive()}
-          fallback={
-            <div
-              class="settings-input settings-input-disabled"
-              title="Upgrade to Vessel Premium for unlimited tool iterations"
-            >
-              50
-            </div>
-          }
-        >
-          <input
-            id="max-tool-iterations"
-            class="settings-input"
-            type="number"
-            min="10"
-            max="1000"
-            value={props.maxToolIterations()}
-            onInput={(e) => props.setMaxToolIterations(e.currentTarget.value)}
-            placeholder="200"
-          />
-        </Show>
+        <input
+          id="max-tool-iterations"
+          class="settings-input"
+          type="number"
+          min="10"
+          max="1000"
+          value={props.maxToolIterations()}
+          onInput={(e) => props.setMaxToolIterations(e.currentTarget.value)}
+          placeholder="1000"
+        />
         <p class="settings-hint">
-          <Show
-            when={props.premiumActive()}
-            fallback="Free tier: 50 tool calls per conversation turn. Upgrade to Vessel Premium to customize this limit (up to 1,000)."
-          >
-            Maximum number of tool calls the AI agent can make per conversation
-            turn before pausing. Higher values let the agent complete longer
-            multi-step workflows without stopping. Range: 10–1000.
-          </Show>
+          Maximum number of tool calls the AI agent can make per conversation
+          turn before pausing. Higher values let the agent complete longer
+          multi-step workflows without stopping. Range: 10–1000.
         </p>
       </div>
 
@@ -481,7 +464,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
         </select>
         <p class="settings-hint">
           Controls the in-browser transcript monitor when an external harness
-          publishes reasoning or status updates into Vessel via the{" "}
+          publishes reasoning or status updates into Speedline Browser via the{" "}
           <code>vessel_publish_transcript</code> MCP tool. Full transcript
           shows the recent entry list.
         </p>
@@ -538,7 +521,7 @@ const SettingsAgent: Component<SettingsAgentProps> = (props) => {
           spellcheck={false}
         />
         <p class="settings-hint">
-          Optional. When set, Vessel memory tools can write markdown notes into
+          Optional. When set, Speedline Browser memory tools can write markdown notes into
           this vault for research breadcrumbs and summaries.
         </p>
       </div>

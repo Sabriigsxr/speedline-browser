@@ -76,7 +76,7 @@ const SettingsPrivacy: Component<SettingsPrivacyProps> = (props) => {
       <div class="settings-field">
         <label class="settings-label">Site Permissions</label>
         <p class="settings-hint">
-          Camera, microphone, location, notifications, and other site capability choices remembered by Vessel.
+          Camera, microphone, location, notifications, and other site capability choices remembered by Speedline Browser.
         </p>
         <div class="settings-list">
           <For each={permissions()} fallback={<p class="settings-hint">No saved permission decisions yet.</p>}>
@@ -114,7 +114,7 @@ const SettingsPrivacy: Component<SettingsPrivacyProps> = (props) => {
           <span>Anonymous Usage Analytics</span>
         </label>
         <p class="settings-hint">
-          Help improve Vessel by sending anonymous usage data (tool popularity,
+          Help improve Speedline Browser by sending anonymous usage data (tool popularity,
           session duration, provider type). No URLs, page content, queries, or
           personal data is ever collected.
         </p>

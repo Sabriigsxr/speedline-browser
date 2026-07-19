@@ -1801,7 +1801,7 @@ function vesselExtractContent(): PageContent {
     const article = reader.parse();
     return extractStructuredContent(article || undefined);
   } catch (error) {
-    logger.error("Vessel content extraction error:", error);
+    logger.error("Speedline Browser content extraction error:", error);
     return extractStructuredContent();
   }
 }

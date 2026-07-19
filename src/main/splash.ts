@@ -133,7 +133,7 @@ function buildSplashHTML(iconSrc: string): string {
     <div class="glow"></div>
     ${imgTag}
   </div>
-  <div class="name">Vessel</div>
+  <div class="name">Speedline Browser</div>
   <div class="dots">
     <div class="dot"></div>
     <div class="dot"></div>

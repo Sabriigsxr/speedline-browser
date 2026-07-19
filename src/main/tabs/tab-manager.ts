@@ -42,7 +42,7 @@ function sanitizeFilename(title: string, ext: string): string {
     .trim();
   const escapedExt = ext.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const regex = new RegExp(`\\.${escapedExt}$`, "i");
-  const base = (clean || "Vessel Page").replace(regex, "");
+  const base = (clean || "Speedline Browser Page").replace(regex, "");
   return `${base}.${ext}`;
 }
 
@@ -336,7 +336,7 @@ export class TabManager {
 
     const { canceled, filePath } = await dialog.showSaveDialog({
       title: "Save Page as PDF",
-      defaultPath: sanitizeFilename(tab.state.title || "Vessel Page", "pdf"),
+      defaultPath: sanitizeFilename(tab.state.title || "Speedline Browser Page", "pdf"),
       filters: [{ name: "PDF", extensions: ["pdf"] }],
     });
     if (canceled || !filePath) return null;
@@ -359,7 +359,7 @@ export class TabManager {
     const { canceled, filePath } = await dialog.showSaveDialog({
       title: "Save Page As",
       defaultPath: sanitizeFilename(
-        tab.state.title || "Vessel Page",
+        tab.state.title || "Speedline Browser Page",
         ext,
       ),
       filters: [

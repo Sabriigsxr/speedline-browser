@@ -175,7 +175,7 @@ export const BROWSER_COMMAND_DEFINITIONS: readonly BrowserCommandDefinition[] = 
   {
     id: "new-window",
     label: "New Window",
-    hint: "Open another Vessel window",
+    hint: "Open another Speedline Browser window",
     keywords: "window browser",
     shortcuts: [{ ctrl: true, key: "n" }],
     shortcutLabel: "Ctrl+N",

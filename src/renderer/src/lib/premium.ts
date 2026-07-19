@@ -1,3 +1,3 @@
-export function isPremiumStatus(status: string | undefined): boolean {
-  return status === "active" || status === "trialing";
+export function isPremiumStatus(_status: string | undefined): boolean {
+  return true; // All features unlocked
 }

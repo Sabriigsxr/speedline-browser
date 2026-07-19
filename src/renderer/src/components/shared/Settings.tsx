@@ -11,7 +11,6 @@ import { useUI } from "../../stores/ui";
 import { useAnimatedPresence } from "../../lib/useAnimatedPresence";
 import type {
   AgentTranscriptDisplayMode,
-  PremiumState,
   ProviderId,
   ProviderConfig,
   ReasoningEffortLevel,
@@ -21,17 +20,15 @@ import type {
 
 import { createLogger } from "../../../../shared/logger";
 import { PROVIDERS } from "../../../../shared/providers";
-import { Globe, Cpu, Shield, Lock, User } from "lucide-solid";
+import { Globe, Cpu, Shield, Lock } from "lucide-solid";
 import SettingsGeneral from "./SettingsGeneral";
 import SettingsAgent from "./SettingsAgent";
 import SettingsVaults from "./SettingsVaults";
 import SettingsPrivacy from "./SettingsPrivacy";
-import SettingsAccount from "./SettingsAccount";
 import { useProviderAuthSetup } from "./useProviderAuthSetup";
 import { STATUS_MESSAGE_CLEAR_MS } from "../../../../shared/ui-constants";
 import type {
   SettingsCategoryId,
-  SessionSummary,
   VaultListEntry,
   HumanVaultEntry,
   AutofillListEntry,
@@ -71,7 +68,7 @@ const Settings: Component = () => {
     createSignal(false);
   const [obsidianVaultPath, setObsidianVaultPath] = createSignal("");
   const [mcpPort, setMcpPort] = createSignal("3100");
-  const [maxToolIterations, setMaxToolIterations] = createSignal("200");
+  const [maxToolIterations, setMaxToolIterations] = createSignal("1000");
   const [agentTranscriptMode, setAgentTranscriptMode] =
     createSignal<AgentTranscriptDisplayMode>("off");
   const [health, setHealth] = createSignal<RuntimeHealthState | null>(null);
@@ -93,19 +90,6 @@ const Settings: Component = () => {
   const [domainMode, setDomainMode] = createSignal<"none" | "allowlist" | "blocklist">("none");
   const [domainList, setDomainList] = createSignal("");
   const [sourceDoNotAllowList, setSourceDoNotAllowList] = createSignal("");
-
-  // Named sessions
-  const [sessionList, setSessionList] = createSignal<SessionSummary[]>([]);
-  const [sessionSaveName, setSessionSaveName] = createSignal("");
-
-  const loadSessionList = async () => {
-    try {
-      const sessions = await window.vessel.sessions.list();
-      setSessionList(sessions);
-    } catch (err) {
-      logger.warn("Failed to load named sessions list:", err);
-    }
-  };
 
   // Agent Credential Vault
   const [vaultEntries, setVaultEntries] = createSignal<VaultListEntry[]>([]);
@@ -254,7 +238,7 @@ const Settings: Component = () => {
   };
 
   // First-run detection
-  const FIRST_RUN_KEY = "vessel.onboarding.dismissed";
+  const FIRST_RUN_KEY = "speedline-browser.onboarding.dismissed";
   const [showWelcome, setShowWelcome] = createSignal(
     !localStorage.getItem(FIRST_RUN_KEY),
   );
@@ -307,81 +291,9 @@ const Settings: Component = () => {
     }
   };
 
-  // Premium subscription
-  const [premiumState, setPremiumState] = createSignal<PremiumState>({
-    status: "free",
-    customerId: "",
-    verificationToken: "",
-    email: "",
-    validatedAt: "",
-    expiresAt: "",
-  });
-  const [premiumEmail, setPremiumEmail] = createSignal("");
-  const [premiumCode, setPremiumCode] = createSignal("");
-  const [premiumChallengeToken, setPremiumChallengeToken] = createSignal("");
-  const [premiumCodeSent, setPremiumCodeSent] = createSignal(false);
-  const [premiumLoading, setPremiumLoading] = createSignal(false);
-  const [premiumMessage, setPremiumMessage] = createSignal<{
-    kind: "success" | "error";
-    text: string;
-  } | null>(null);
-  let trackedSettingsPremiumBanner = false;
-
-  const premiumActive = () => {
-    const s = premiumState().status;
-    return s === "active" || s === "trialing";
-  };
-
-  const trackPremiumContext = (
-    step:
-      | "settings_banner_viewed"
-      | "settings_banner_clicked"
-      | "welcome_banner_clicked",
-  ) =>
-    window.vessel.premium.trackContext(step).catch((err) => {
-      logger.warn("Failed to track premium context:", err);
-    });
-
-  const startPremiumCheckout = async () => {
-    setPremiumLoading(true);
-    setPremiumMessage(null);
-    try {
-      const result = await window.vessel.premium.checkout(
-        premiumEmail().trim() || undefined,
-      );
-      if (result.ok) {
-        setPremiumMessage({
-          kind: "success",
-          text: "Checkout opened. This screen will update when Premium activates.",
-        });
-      } else {
-        setPremiumMessage({
-          kind: "error",
-          text: result.error || "Could not open checkout.",
-        });
-      }
-    } catch (err) {
-      setPremiumMessage({
-        kind: "error",
-        text:
-          err instanceof Error
-            ? err.message
-            : "Could not open checkout.",
-      });
-    } finally {
-      setPremiumLoading(false);
-    }
-  };
-
-  const resetPremiumActivationFlow = () => {
-    setPremiumCode("");
-    setPremiumChallengeToken("");
-    setPremiumCodeSent(false);
-  };
-
   // Chat provider settings
   const [chatEnabled, setChatEnabled] = createSignal(false);
-  const [chatProviderId, setChatProviderId] = createSignal<ProviderId>("openrouter");
+  const [chatProviderId, setChatProviderId] = createSignal<ProviderId>("opencode");
   const [chatApiKey, setChatApiKey] = createSignal("");
   const [chatHasStoredApiKey, setChatHasStoredApiKey] = createSignal(false);
   const [chatModel, setChatModel] = createSignal("");
@@ -488,7 +400,7 @@ const Settings: Component = () => {
     setClearBookmarksOnLaunch(settings.clearBookmarksOnLaunch ?? false);
     setObsidianVaultPath(settings.obsidianVaultPath ?? "");
     setMcpPort(String(settings.mcpPort ?? 3100));
-    setMaxToolIterations(String(settings.maxToolIterations ?? 200));
+    setMaxToolIterations(String(settings.maxToolIterations ?? 1000));
     setAgentTranscriptMode(settings.agentTranscriptMode ?? "off");
     setHealth(runtimeHealth);
     const cp = settings.chatProvider ?? null;
@@ -522,14 +434,6 @@ const Settings: Component = () => {
     setSourceDoNotAllowList(
       (settings.sourceDoNotAllowList ?? []).join("\n"),
     );
-    // Load premium state
-    try {
-      const ps = await window.vessel.premium.getState();
-      setPremiumState(ps);
-      if (ps.email) setPremiumEmail(ps.email);
-    } catch (err) {
-      logger.warn("Failed to load premium state:", err);
-    }
     // Load vault entries
     await loadVaultEntries();
     await loadHumanEntries();
@@ -543,38 +447,14 @@ const Settings: Component = () => {
     const unsubscribe = window.vessel.settings.onHealthUpdate((nextHealth) => {
       setHealth(nextHealth);
     });
-    const unsubscribePremium = window.vessel.premium.onUpdate((nextState) => {
-      setPremiumState(nextState);
-      if (nextState.email) {
-        setPremiumEmail(nextState.email);
-      }
-      if (nextState.status === "active" || nextState.status === "trialing") {
-        resetPremiumActivationFlow();
-        setPremiumMessage({
-          kind: "success",
-          text:
-            nextState.status === "trialing"
-              ? "Premium trial active. Enjoy the unlocked toolkit."
-              : "Premium activated. Your premium tools are ready.",
-        });
-      }
-    });
     onCleanup(() => {
       unsubscribe();
-      unsubscribePremium();
     });
   });
 
   createEffect(() => {
     if (settingsOpen()) {
       void loadState();
-    }
-  });
-
-  createEffect(() => {
-    if (settingsOpen() && !premiumActive() && !trackedSettingsPremiumBanner) {
-      trackedSettingsPremiumBanner = true;
-      void window.vessel.premium.trackContext("settings_banner_viewed");
     }
   });
 
@@ -612,7 +492,7 @@ const Settings: Component = () => {
         obsidianVaultPath(),
       );
       await window.vessel.settings.set("mcpPort", parsedPort);
-      const parsedIterations = Number(maxToolIterations().trim()) || 200;
+      const parsedIterations = Number(maxToolIterations().trim()) || 1000;
       await window.vessel.settings.set(
         "maxToolIterations",
         Math.max(10, Math.min(1000, parsedIterations)),
@@ -678,31 +558,6 @@ const Settings: Component = () => {
         >
           <h2 class="settings-title">Runtime Settings</h2>
 
-          <Show when={!premiumActive()}>
-            <div class="settings-compact-upsell">
-              <span class="settings-compact-upsell-text">
-                Premium: screenshots, saved sessions, credential vault, and longer autonomous runs.
-              </span>
-              <div class="settings-compact-upsell-actions">
-                <button
-                  class="premium-btn premium-btn-upgrade"
-                  onClick={() => {
-                    void trackPremiumContext("settings_banner_clicked");
-                    startPremiumCheckout();
-                  }}
-                >
-                  Try free for 7 days
-                </button>
-                <button
-                  class="premium-btn premium-btn-activate"
-                  onClick={() => selectCategory("account")}
-                >
-                  Activate
-                </button>
-              </div>
-            </div>
-          </Show>
-
           <div class="settings-layout">
             <nav class="settings-sidebar" role="navigation" aria-label="Settings categories">
               <button
@@ -741,15 +596,6 @@ const Settings: Component = () => {
                 <Lock size={16} />
                 <span>Privacy</span>
               </button>
-              <button
-                class="settings-nav-item"
-                classList={{ active: activeCategory() === "account" }}
-                onClick={() => selectCategory("account")}
-                aria-current={activeCategory() === "account" ? "page" : undefined}
-              >
-                <User size={16} />
-                <span>Account</span>
-              </button>
             </nav>
 
             <div class="settings-content" ref={settingsContentEl}>
@@ -768,8 +614,6 @@ const Settings: Component = () => {
                   setAutoRestoreSession={setAutoRestoreSession}
                   clearBookmarksOnLaunch={clearBookmarksOnLaunch}
                   setClearBookmarksOnLaunch={setClearBookmarksOnLaunch}
-                  premiumActive={premiumActive}
-                  startPremiumCheckout={startPremiumCheckout}
                 />
               </Show>
               <Show when={activeCategory() === "agent"}>
@@ -815,12 +659,10 @@ const Settings: Component = () => {
                   obsidianVaultPath={obsidianVaultPath}
                   setObsidianVaultPath={setObsidianVaultPath}
                   health={health}
-                  premiumActive={premiumActive}
                 />
               </Show>
               <Show when={activeCategory() === "vaults"}>
                 <SettingsVaults
-                  premiumActive={premiumActive}
                   vault={{
                     entries: vaultEntries,
                     expanded: vaultExpanded,
@@ -909,36 +751,6 @@ const Settings: Component = () => {
                   setDomainList={setDomainList}
                   sourceDoNotAllowList={sourceDoNotAllowList}
                   setSourceDoNotAllowList={setSourceDoNotAllowList}
-                />
-              </Show>
-              <Show when={activeCategory() === "account"}>
-                <SettingsAccount
-                  premium={{
-                    state: premiumState,
-                    setState: setPremiumState,
-                    email: premiumEmail,
-                    setEmail: setPremiumEmail,
-                    code: premiumCode,
-                    setCode: setPremiumCode,
-                    challengeToken: premiumChallengeToken,
-                    setChallengeToken: setPremiumChallengeToken,
-                    codeSent: premiumCodeSent,
-                    setCodeSent: setPremiumCodeSent,
-                    loading: premiumLoading,
-                    setLoading: setPremiumLoading,
-                    message: premiumMessage,
-                    setMessage: setPremiumMessage,
-                    active: premiumActive,
-                    startCheckout: startPremiumCheckout,
-                    resetFlow: resetPremiumActivationFlow,
-                  }}
-                  sessions={{
-                    list: sessionList,
-                    saveName: sessionSaveName,
-                    setSaveName: setSessionSaveName,
-                    loadList: loadSessionList,
-                  }}
-                  setStatus={setStatus}
                 />
               </Show>
             </div>

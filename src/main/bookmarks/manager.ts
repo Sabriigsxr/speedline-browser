@@ -191,7 +191,7 @@ export function exportBookmarksHtml(
   };
   const now = unixNow();
   const folders = [
-    { id: UNSORTED_ID, name: "Vessel Bookmarks", createdAt: "", summary: "" },
+    { id: UNSORTED_ID, name: "Speedline Browser Bookmarks", createdAt: "", summary: "" },
     ...current.folders,
   ];
 

@@ -186,7 +186,7 @@ export function detachDevToolsPanel(
       frame: true,
       show: false,
       backgroundColor: "#1a1a1e",
-      title: "Vessel DevTools",
+      title: "Speedline Browser DevTools",
       icon: hooks.getWindowIconPath(),
     }),
     layoutView: layoutDetachedDevToolsPanel,

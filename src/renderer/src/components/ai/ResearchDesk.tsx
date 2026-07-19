@@ -518,13 +518,8 @@ export const ResearchDesk: Component = () => {
         <Match when={state().phase === "idle"}>
           <div class="research-idle">
             <h3>Research Desk</h3>
-            <p>Start with a topic. Vessel will shape it into a focused brief, draft a research plan, and then send sub-agents after the strongest sources.</p>
-            <Show when={!research.isPremium()}>
-              <div class="research-premium-notice">
-                <span class="premium-badge">Premium</span>
-                {" "}Brief is free; full research and export require Vessel Premium.
-              </div>
-            </Show>
+            <p>Start with a topic. Speedline Browser will shape it into a focused brief, draft a research plan, and then send sub-agents after the strongest sources.</p>
+
             <form
               class="research-topic-form"
               onSubmit={(event) => {
@@ -643,14 +638,12 @@ export const ResearchDesk: Component = () => {
               <button
                 disabled={!hasAssistantBrief() || isStreaming()}
                 onClick={async () => {
-                  const result = await research.confirmBrief();
-                  if (result.accepted) {
-                    await sendChatQuery(
-                      "Build the Research Objectives from this brief now.",
-                    );
-                  } else if (result.reason === "premium") {
-                    void window.vessel.premium.checkout();
-                  }
+  const result = await research.confirmBrief();
+                    if (result.accepted) {
+                      await sendChatQuery(
+                        "Build the Research Objectives from this brief now.",
+                      );
+                    }
                 }}
               >
                 Build Research Plan

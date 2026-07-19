@@ -268,7 +268,7 @@ const codexOAuth = createLocalPkceOAuthFlow<CodexOAuthTokens>({
   successHtml: (tokens) => {
     const label = escapeHtml(tokens.accountEmail || tokens.accountId);
     return `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Vessel — Signed In</title>
+<html><head><meta charset="utf-8"><title>Speedline Browser — Signed In</title>
 <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#111;color:#eee}</style></head>
 <body><div style="text-align:center"><h1>Signed In</h1>
 <p>Connected as ${label}</p><p>You can close this tab.</p></div></body></html>`;

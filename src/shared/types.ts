@@ -513,6 +513,7 @@ export type ProviderId =
   | "mistral"
   | "xai"
   | "google"
+  | "opencode"
   | "custom";
 
 export type ReasoningEffortLevel = "off" | "low" | "medium" | "high" | "max";
@@ -602,7 +603,7 @@ export const SEARCH_ENGINE_PRESETS: Record<Exclude<SearchEngineId, "none">, { la
   kagi: { label: "Kagi", url: "https://kagi.com/search?q=" },
 };
 
-export interface VesselSettings {
+export interface SpeedlineSettings {
   defaultUrl: string;
   theme: "dark" | "light";
   sidebarPanelMode: SidebarPanelMode;
@@ -620,13 +621,12 @@ export interface VesselSettings {
   domainPolicy: DomainPolicy;
   sourceDoNotAllowList: string[];
   downloadPath: string;
-  premium: PremiumState;
   telemetryEnabled: boolean;
   defaultSearchEngine: SearchEngineId;
 }
 
-export type InternalSettingKey = "premium";
-export type RendererSettableSettings = Omit<VesselSettings, InternalSettingKey>;
+export type InternalSettingKey = never;
+export type RendererSettableSettings = Omit<SpeedlineSettings, InternalSettingKey>;
 export type RendererSettableSettingKey = keyof RendererSettableSettings;
 
 export type RuntimeHealthSeverity = "warning" | "error";

@@ -17,16 +17,16 @@ export function registerPromptTools(
   server.registerPrompt(
     "vessel-supervisor-brief",
     {
-      title: "Vessel Supervisor Brief",
+      title: "Speedline Browser Supervisor Brief",
       description:
-        "A reusable prompt for reviewing the current Vessel runtime state.",
+        "A reusable prompt for reviewing the current Speedline Browser runtime state.",
     },
     async () => {
       const state = runtime.getState();
       const activeTab = getActiveTabSummary(tabManager);
       return asPromptResponse(
         [
-          "Review the current Vessel runtime state.",
+          "Review the current Speedline Browser runtime state.",
           `Paused: ${state.supervisor.paused ? "yes" : "no"}`,
           `Approval mode: ${state.supervisor.approvalMode}`,
           `Pending approvals: ${state.supervisor.pendingApprovals.length}`,
@@ -47,9 +47,9 @@ export function registerPromptTools(
     "vessel-runtime-state",
     "vessel://runtime/state",
     {
-      title: "Vessel Runtime State",
+      title: "Speedline Browser Runtime State",
       description:
-        "Current supervisor, session, and checkpoint state for the Vessel browser runtime.",
+        "Current supervisor, session, and checkpoint state for the Speedline Browser browser runtime.",
       mimeType: "application/json",
     },
     async () => ({
@@ -66,7 +66,7 @@ export function registerPromptTools(
     "vessel-active-tab",
     "vessel://tabs/active",
     {
-      title: "Vessel Active Tab",
+      title: "Speedline Browser Active Tab",
       description:
         "The tab currently visible to the human user, with URL and title.",
       mimeType: "application/json",

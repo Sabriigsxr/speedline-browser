@@ -434,7 +434,7 @@ async function withDevToolsAction(
     assertFeatureUnlocked("devtools", "DevTools");
   } catch (error) {
     return asTextResponse(
-      `Error: ${error instanceof Error ? error.message : "DevTools require Vessel Premium."}`,
+      `Error: ${error instanceof Error ? error.message : "DevTools require Speedline Browser Premium."}`,
     );
   }
   markActiveSessionToolOwned(tabManager);

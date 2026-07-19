@@ -144,7 +144,7 @@ function sanitizePersistence(
               finishedAt: action.finishedAt ?? recoveredAt,
               error:
                 action.error ??
-                "Action was interrupted before the previous Vessel session ended.",
+                "Action was interrupted before the previous Speedline Browser session ended.",
             }
           : action,
       )

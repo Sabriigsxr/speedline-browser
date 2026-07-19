@@ -637,7 +637,7 @@ export class CodexProvider implements AIProvider {
       "Content-Type": "application/json",
       Accept: "text/event-stream",
       originator: "codex_cli_rs",
-      "User-Agent": `codex_cli_rs/${CODEX_CLIENT_VERSION} Vessel`,
+      "User-Agent": `codex_cli_rs/${CODEX_CLIENT_VERSION} Speedline Browser`,
     };
     if (this.tokens.accountId) {
       headers["ChatGPT-Account-ID"] = this.tokens.accountId;

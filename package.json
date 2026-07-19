@@ -1,16 +1,16 @@
 {
-  "name": "@quanta-intellect/vessel-browser",
-  "mcpName": "io.github.unmodeled-tyler/vessel-browser",
+  "name": "@speedline/browser",
+  "mcpName": "com.speedline/browser",
   "version": "0.1.0",
-  "description": "AI-native web browser runtime for autonomous agents with human supervision",
+  "description": "Speedline Browser - AI-native browser for logistics and shipping automation",
   "main": "./out/main/index.js",
   "bin": {
-    "vessel-browser": "./bin/vessel-browser.js"
+    "speedline-browser": "./bin/speedline-browser.js"
   },
   "files": [
     "out/**/*",
     "bin/**/*",
-    "resources/vessel-icon.png",
+    "resources/speedline-icon.png",
     "package.json",
     "LICENSE",
     "README.md"
@@ -62,16 +62,18 @@
     "mcp",
     "model-context-protocol",
     "solidjs",
-    "vessel"
+    "speedline",
+    "logistics",
+    "shipping"
   ],
-  "author": "Quanta Intellect <hello@quantaintellect.com>",
+  "author": "Speedline Egypt <info@speedline-egy.com>",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/unmodeled-tyler/vessel-browser.git"
+    "url": "https://github.com/speedline-egy/speedline-browser.git"
   },
   "engines": {
     "node": ">=22.22.1",

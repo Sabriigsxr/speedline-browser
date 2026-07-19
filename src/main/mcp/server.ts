@@ -22,6 +22,7 @@ import { registerTaskMemoryTools } from "./tools/task-memory";
 import { registerMacroTools } from "./tools/macros";
 import { registerVaultTools } from "./tools/vault";
 import { registerMetricsTools } from "./tools/metrics";
+import { registerSpeedlineTools } from "./tools/speedline-tools";
 import {
   getPersistentMcpAuthToken,
   writeMcpAuthFile,
@@ -55,6 +56,7 @@ function registerTools(
   registerMacroTools(server, tabManager, runtime);
   registerVaultTools(server, tabManager, runtime);
   registerMetricsTools(server, tabManager, runtime);
+  registerSpeedlineTools(server, tabManager, runtime);
 }
 
 function createMcpServer(
@@ -62,7 +64,7 @@ function createMcpServer(
   runtime: AgentRuntime,
 ): McpServer {
   const server = new McpServer({
-    name: "vessel-browser",
+    name: "speedline-browser",
     version: "0.1.0",
   });
   registerTools(server, tabManager, runtime);

@@ -29,9 +29,7 @@ import {
 } from "lucide-solid";
 import { BUNDLED_KIT_IDS } from "../../../../shared/automation-kit-constants";
 import { useAI } from "../../stores/ai";
-import { useUI } from "../../stores/ui";
 import { BUNDLED_KITS, renderKitPrompt } from "../../lib/automation-kits";
-import { isPremiumStatus } from "../../lib/premium";
 import type {
   AutomationActivityEntry,
   AutomationKit,
@@ -170,7 +168,6 @@ interface AutomationTabProps {
 
 const AutomationTab: Component<AutomationTabProps> = (props) => {
   const { runAutomationPrompt, isStreaming, automationActivities } = useAI();
-  const { openSettings } = useUI();
   const [selectedKit, setSelectedKit] = createSignal<AutomationKit | null>(null);
   const [fieldValues, setFieldValues] = createSignal<Record<string, string>>({});
   const [installError, setInstallError] = createSignal<string | null>(null);
@@ -229,18 +226,8 @@ const AutomationTab: Component<AutomationTabProps> = (props) => {
     onCleanup(() => document.removeEventListener("keydown", onKeyDown));
   });
 
-  const [premiumData] = createResource(() =>
-    window.vessel.premium.getState().catch(() => ({ status: "free" as const })),
-  );
-
-  const isPremium = () => isPremiumStatus(premiumData()?.status);
-
   const [installedKits, { refetch: refetchInstalled }] = createResource(
-    () => isPremium(),
-    (active) =>
-      active
-        ? window.vessel.automation.getInstalled().catch(() => [])
-        : Promise.resolve([]),
+    window.vessel.automation.getInstalled().catch(() => []),
   );
 
   const allKits = createMemo(() => [
@@ -547,29 +534,8 @@ const AutomationTab: Component<AutomationTabProps> = (props) => {
 
   return (
     <section class="automation-panel">
-      {/* ── Premium gate ── */}
-      <Show when={!premiumData.loading && !isPremium()}>
-        <div class="kit-upsell">
-          <div class="kit-upsell-icon" aria-hidden="true">
-            <Zap size={24} />
-          </div>
-          <p class="kit-upsell-title">Vessel Premium</p>
-          <p class="kit-upsell-body">
-            Skills are a premium feature. Upgrade to import, inspect, and run
-            reusable agent capabilities.
-          </p>
-          <button
-            class="agent-primary-button kit-upsell-btn"
-            type="button"
-            onClick={() => void openSettings()}
-          >
-            Start 7-day free trial — $5.99/mo after
-          </button>
-        </div>
-      </Show>
-
       {/* ── Skill list ── */}
-      <Show when={isPremium() && selectedKit() === null}>
+      <Show when={selectedKit() === null}>
         <div class="kit-list-header">
           <span class="agent-panel-title">Skills</span>
           <div class="kit-list-header-actions">
@@ -932,7 +898,7 @@ const AutomationTab: Component<AutomationTabProps> = (props) => {
       </Show>
 
       {/* ── Skill form ── */}
-      <Show when={isPremium() && selectedKit() !== null}>
+      <Show when={selectedKit() !== null}>
         <>
           <div class="kit-form-header">
             <button
@@ -1125,7 +1091,7 @@ const AutomationTab: Component<AutomationTabProps> = (props) => {
                 </Show>
 
                 <p class="kit-schedule-note">
-                  Schedules run only while Vessel is open. Missed runs are skipped.
+                  Schedules run only while Speedline Browser is open. Missed runs are skipped.
                 </p>
 
                 <button

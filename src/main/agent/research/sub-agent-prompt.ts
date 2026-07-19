@@ -11,7 +11,7 @@ export function buildSubAgentSystemPrompt(thread: ResearchThread): string {
       ? `\nPREFERRED DOMAINS: ${thread.preferredDomains.join(", ")}`
       : "";
 
-  return `You are a Vessel research sub-agent assigned to a specific thread.
+  return `You are a Speedline Browser research sub-agent assigned to a specific thread.
 
 YOUR MISSION: ${thread.question}
 

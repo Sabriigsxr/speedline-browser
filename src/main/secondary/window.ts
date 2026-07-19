@@ -166,7 +166,7 @@ export function createSecondaryWindow(): SecondaryWindowState {
     frame: false,
     show: false,
     backgroundColor: "#1a1a1e",
-    title: "Vessel",
+    title: "Speedline Browser",
   });
 
   const chromeView = new WebContentsView({

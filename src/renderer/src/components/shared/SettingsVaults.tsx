@@ -318,7 +318,7 @@ const SettingsVaults: Component<SettingsVaultsProps> = (props) => {
       <div class="settings-field">
         <label class="settings-label">Form Autofill</label>
         <p class="settings-hint" style="margin-bottom: 10px">
-          Store your info once. Vessel matches it to form fields on any site
+          Store your info once. Speedline Browser matches it to form fields on any site
           using labels, field names, and autocomplete hints.
         </p>
 

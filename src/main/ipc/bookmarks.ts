@@ -148,9 +148,9 @@ export function registerBookmarkHandlers(): void {
   ipcMain.handle(Channels.BOOKMARKS_EXPORT_JSON, async (event) => {
     assertTrustedIpcSender(event);
     const { canceled, filePath } = await dialog.showSaveDialog({
-      title: "Export Vessel Bookmark Archive",
+      title: "Export Speedline Browser Bookmark Archive",
       defaultPath: "vessel-bookmarks.json",
-      filters: [{ name: "Vessel Bookmark Archive", extensions: ["json"] }],
+      filters: [{ name: "Speedline Browser Bookmark Archive", extensions: ["json"] }],
     });
     if (canceled || !filePath) return null;
 
@@ -213,7 +213,7 @@ export function registerBookmarkHandlers(): void {
     const { canceled, filePaths } = await dialog.showOpenDialog({
       title: "Import Bookmarks",
       filters: [
-        { name: "Vessel Bookmark Archive", extensions: ["json"] },
+        { name: "Speedline Browser Bookmark Archive", extensions: ["json"] },
       ],
       properties: ["openFile"],
     });

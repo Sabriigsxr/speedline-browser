@@ -9,7 +9,7 @@ import type {
   RendererSettableSettingKey,
   ReasoningEffortLevel,
   RuntimeHealthIssue,
-  VesselSettings,
+  SpeedlineSettings,
 } from "../../shared/types";
 import { createLogger } from "../../shared/logger";
 import { writeFileAtomic } from "../utils/safe-fs";
@@ -27,7 +27,7 @@ import {
   sanitizeDevToolsDetachedBounds,
 } from "../../shared/devtools";
 
-const defaults: VesselSettings = {
+const defaults: SpeedlineSettings = {
   defaultUrl: "https://start.duckduckgo.com",
   theme: "dark",
   sidebarPanelMode: "docked",
@@ -48,7 +48,7 @@ const defaults: VesselSettings = {
   telemetryEnabled: true,
   defaultSearchEngine: "duckduckgo",
   premium: {
-    status: "free",
+    status: "premium",
     customerId: "",
     verificationToken: "",
     email: "",
@@ -74,7 +74,7 @@ export const RENDERER_SETTABLE_KEYS: ReadonlySet<RendererSettableSettingKey> = n
   ),
 );
 
-const SettingsValueSchemas: Record<keyof VesselSettings, z.ZodType> = {
+const SettingsValueSchemas: Record<keyof SpeedlineSettings, z.ZodType> = {
   defaultUrl: z.string().url(),
   theme: z.enum(["dark", "light"]),
   sidebarPanelMode: z.enum(["closed", "docked", "detached"]),
@@ -144,7 +144,7 @@ const SettingsValueSchemas: Record<keyof VesselSettings, z.ZodType> = {
   defaultSearchEngine: z.enum(["duckduckgo", "google", "bing", "brave", "ecosia", "kagi", "none"]),
 };
 
-let settings: VesselSettings | null = null;
+let settings: SpeedlineSettings | null = null;
 let settingsIssues: RuntimeHealthIssue[] = [];
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let saveDirty = false;
@@ -306,7 +306,7 @@ function mergeChatProviderSecret(
   };
 }
 
-function buildPersistedSettings(source: VesselSettings): VesselSettings {
+function buildPersistedSettings(source: SpeedlineSettings): SpeedlineSettings {
   return {
     ...source,
     chatProvider: source.chatProvider
@@ -319,7 +319,7 @@ function buildPersistedSettings(source: VesselSettings): VesselSettings {
   };
 }
 
-export function getRendererSettings(): VesselSettings {
+export function getRendererSettings(): SpeedlineSettings {
   const current = loadSettings();
   const provider = current.chatProvider;
   const hasCodexTokens = provider?.id === "openai_codex" && readStoredCodexTokens() !== null;
@@ -386,30 +386,30 @@ function sanitizeChatProvider(
 function sanitizeAgentTranscriptMode(
   mode: unknown,
   legacyEnabled: unknown,
-): VesselSettings["agentTranscriptMode"] {
+): SpeedlineSettings["agentTranscriptMode"] {
   if (mode === "full") return "full";
   if (mode === "off" || mode === "summary") return "off";
   return legacyEnabled === true ? "full" : "off";
 }
 
-export function parseSettingValue<K extends keyof VesselSettings>(
+export function parseSettingValue<K extends keyof SpeedlineSettings>(
   key: K,
   value: unknown,
-): VesselSettings[K] {
+): SpeedlineSettings[K] {
   const result = SettingsValueSchemas[key].safeParse(value);
   if (!result.success) {
     const message = result.error.issues.map((issue) => issue.message).join("; ");
     throw new Error(`Invalid ${key} value: ${message}`);
   }
-  return result.data as VesselSettings[K];
+  return result.data as SpeedlineSettings[K];
 }
 
-export function loadSettings(): VesselSettings {
+export function loadSettings(): SpeedlineSettings {
   if (settings) return settings;
   settingsIssues = [];
   try {
     const raw = fs.readFileSync(getSettingsPath(), "utf-8");
-    const parsed = JSON.parse(raw) as Partial<VesselSettings> & {
+    const parsed = JSON.parse(raw) as Partial<SpeedlineSettings> & {
       apiKey?: string;
       provider?: unknown;
       showAgentTranscript?: unknown;
@@ -444,7 +444,7 @@ export function loadSettings(): VesselSettings {
       settingsIssues.push({
         code: "settings-read-failed",
         severity: "warning",
-        title: "Could not read Vessel settings",
+        title: "Could not read Speedline Browser settings",
         detail:
           error instanceof Error ? error.message : "Unknown settings error.",
         action: "Falling back to built-in defaults for this launch.",
@@ -480,10 +480,10 @@ function saveSettings(): void {
   }, SAVE_DEBOUNCE_MS);
 }
 
-export function setSetting<K extends keyof VesselSettings>(
+export function setSetting<K extends keyof SpeedlineSettings>(
   key: K,
-  value: VesselSettings[K],
-): VesselSettings {
+  value: SpeedlineSettings[K],
+): SpeedlineSettings {
   loadSettings();
   if (key === "mcpPort") {
     settings!.mcpPort = sanitizePort(value);
@@ -497,7 +497,7 @@ export function setSetting<K extends keyof VesselSettings>(
   } else if (key === "sourceDoNotAllowList") {
     settings!.sourceDoNotAllowList = sanitizeStringList(value);
   } else if (key === "chatProvider") {
-    const nextProvider = value as VesselSettings["chatProvider"];
+    const nextProvider = value as SpeedlineSettings["chatProvider"];
     if (!nextProvider) {
       clearStoredProviderSecret();
       settings!.chatProvider = null;

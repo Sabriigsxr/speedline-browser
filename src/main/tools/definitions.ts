@@ -735,7 +735,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     name: "flow_start",
     title: "Start Workflow",
     description:
-      "Begin tracking a multi-step web workflow. Vessel will show progress after every action so you always know where you are.",
+      "Begin tracking a multi-step web workflow. Speedline Browser will show progress after every action so you always know where you are.",
     inputSchema: {
       goal: z
         .string()

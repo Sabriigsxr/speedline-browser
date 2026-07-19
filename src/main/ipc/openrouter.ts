@@ -1,6 +1,6 @@
 import { ipcMain, type WebContents } from "electron";
 import { Channels } from "../../shared/channels";
-import type { ProviderConfig, VesselSettings } from "../../shared/types";
+import type { ProviderConfig, SpeedlineSettings } from "../../shared/types";
 import { PROVIDERS } from "../../shared/providers";
 import { createLogger } from "../../shared/logger";
 import { startOpenRouterOAuth, cancelOpenRouterOAuth } from "../ai/openrouter-oauth";
@@ -12,10 +12,10 @@ const logger = createLogger("OpenRouterIPC");
 type OpenRouterAuthStatus = "idle" | "waiting" | "exchanging" | "connected" | "error";
 
 export function registerOpenRouterHandlers(
-  applySettingChange: <K extends keyof VesselSettings>(
+  applySettingChange: <K extends keyof SpeedlineSettings>(
     key: K,
-    value: VesselSettings[K],
-  ) => Promise<VesselSettings>,
+    value: SpeedlineSettings[K],
+  ) => Promise<SpeedlineSettings>,
 ): void {
   ipcMain.handle(Channels.OPENROUTER_START_AUTH, async (event) => {
     assertTrustedIpcSender(event);

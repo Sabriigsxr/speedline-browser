@@ -3,9 +3,9 @@ import path from "node:path";
 import type { Bookmark, PageContent } from "../../shared/types";
 import { loadSettings } from "../config/settings";
 
-const DEFAULT_PAGE_FOLDER = "Vessel/Pages";
-const DEFAULT_NOTE_FOLDER = "Vessel/Research";
-const DEFAULT_BOOKMARK_FOLDER = "Vessel/Bookmarks";
+const DEFAULT_PAGE_FOLDER = "Speedline Browser/Pages";
+const DEFAULT_NOTE_FOLDER = "Speedline Browser/Research";
+const DEFAULT_BOOKMARK_FOLDER = "Speedline Browser/Bookmarks";
 const PAGE_CONTENT_LIMIT = 6000;
 const DEFAULT_LIST_LIMIT = 50;
 const DEFAULT_SEARCH_LIMIT = 20;
@@ -70,7 +70,7 @@ function getVaultRoot(): string {
   const configured = loadSettings().obsidianVaultPath.trim();
   if (!configured) {
     throw new Error(
-      "Obsidian not configured. Set vault path in Vessel settings to use memory capture.",
+      "Obsidian not configured. Set vault path in Speedline Browser settings to use memory capture.",
     );
   }
   return path.resolve(configured);

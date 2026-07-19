@@ -30,7 +30,7 @@ export function registerMemoryTools(
           .string()
           .optional()
           .describe(
-            "Relative folder inside the vault (default: Vessel/Research)",
+            "Relative folder inside the vault (default: Speedline Browser/Research)",
           ),
         tags: z
           .array(z.string())
@@ -187,7 +187,7 @@ export function registerMemoryTools(
         folder: z
           .string()
           .optional()
-          .describe("Relative folder inside the vault (default: Vessel/Pages)"),
+          .describe("Relative folder inside the vault (default: Speedline Browser/Pages)"),
         summary: z
           .string()
           .optional()

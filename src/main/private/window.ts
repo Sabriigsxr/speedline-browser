@@ -263,7 +263,7 @@ export function createPrivateWindow(): PrivateWindowState {
       frame: false,
       show: false,
       backgroundColor: "#1e1a2e",
-      title: "Vessel - Private Browsing",
+      title: "Speedline Browser - Private Browsing",
     });
 
     const chromeView = new WebContentsView({

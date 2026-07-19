@@ -69,9 +69,9 @@ const openRouterOAuth = createLocalPkceOAuthFlow<string>({
   exchangeCode: ({ code, codeVerifier }) =>
     exchangeCodeForApiKey(code, codeVerifier),
   successHtml: () => `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Vessel OpenRouter Setup</title>
+<html><head><meta charset="utf-8"><title>Speedline Browser OpenRouter Setup</title>
 <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#111;color:#eee}</style></head>
-<body><div style="text-align:center"><h1>OpenRouter connected</h1><p>Vessel is ready. You can close this tab.</p></div></body></html>`,
+<body><div style="text-align:center"><h1>OpenRouter connected</h1><p>Speedline Browser is ready. You can close this tab.</p></div></body></html>`,
   openHosts: ["openrouter.ai"],
 });
 

@@ -176,7 +176,7 @@ export function detachSidebar(
       frame: true,
       show: false,
       backgroundColor: "#1a1a1e",
-      title: "Vessel Agent",
+      title: "Speedline Browser Agent",
       icon: hooks.getWindowIconPath(),
     }),
     layoutView: layoutDetachedSidebar,

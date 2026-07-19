@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${VESSEL_REPO_URL:-https://github.com/unmodeled-tyler/vessel-browser.git}"
-BRANCH="${VESSEL_BRANCH:-main}"
-INSTALL_DIR="${VESSEL_INSTALL_DIR:-$HOME/.local/share/vessel-browser}"
-BIN_DIR="${VESSEL_BIN_DIR:-$HOME/.local/bin}"
-DESKTOP_DIR="${VESSEL_DESKTOP_DIR:-$HOME/.local/share/applications}"
-CONFIG_DIR="${VESSEL_CONFIG_DIR:-$HOME/.config/vessel}"
-SETTINGS_PATH="$CONFIG_DIR/vessel-settings.json"
+REPO_URL="${SPEEDLINE_REPO_URL:-https://github.com/speedline-egy/speedline-browser.git}"
+BRANCH="${SPEEDLINE_BRANCH:-main}"
+INSTALL_DIR="${SPEEDLINE_INSTALL_DIR:-$HOME/.local/share/speedline-browser}"
+BIN_DIR="${SPEEDLINE_BIN_DIR:-$HOME/.local/bin}"
+DESKTOP_DIR="${SPEEDLINE_DESKTOP_DIR:-$HOME/.local/share/applications}"
+CONFIG_DIR="${SPEEDLINE_CONFIG_DIR:-$HOME/.config/speedline-browser}"
+SETTINGS_PATH="$CONFIG_DIR/speedline-settings.json"
 MCP_AUTH_PATH="$CONFIG_DIR/mcp-auth.json"
 MCP_STDIO_SNIPPET_PATH="$CONFIG_DIR/mcp-stdio-snippet.json"
 MCP_SNIPPET_PATH="$CONFIG_DIR/mcp-http-snippet.json"
 HERMES_SNIPPET_PATH="$CONFIG_DIR/mcp-hermes-snippet.yaml"
-MCP_PORT="${VESSEL_MCP_PORT:-3100}"
+MCP_PORT="${SPEEDLINE_MCP_PORT:-3100}"
 REQUIRED_NODE_VERSION="22.12.0"
 
 info() {
@@ -51,7 +51,7 @@ NODE
 }
 
 if [[ "$(uname -s)" != "Linux" ]]; then
-  fail "Vessel currently supports Linux installs only."
+  fail "Speedline Browser currently supports Linux installs only."
 fi
 
 require_cmd git
@@ -66,26 +66,26 @@ if [[ -d "$INSTALL_DIR" && ! -d "$INSTALL_DIR/.git" ]]; then
 fi
 
 if [[ -d "$INSTALL_DIR/.git" ]]; then
-  info "Updating Vessel in $INSTALL_DIR"
+  info "Updating Speedline Browser in $INSTALL_DIR"
   git -C "$INSTALL_DIR" fetch --depth 1 origin "$BRANCH"
   git -C "$INSTALL_DIR" checkout -B "$BRANCH" "origin/$BRANCH"
 else
-  info "Cloning Vessel into $INSTALL_DIR"
+  info "Cloning Speedline Browser into $INSTALL_DIR"
   git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$INSTALL_DIR"
 fi
 
 info "Installing npm dependencies"
 npm --prefix "$INSTALL_DIR" install
 
-info "Building Vessel"
+info "Building Speedline Browser"
 npm --prefix "$INSTALL_DIR" run build
 
-LAUNCHER_PATH="$BIN_DIR/vessel-browser"
-MCP_HELPER_PATH="$BIN_DIR/vessel-browser-mcp"
-UPDATE_HELPER_PATH="$BIN_DIR/vessel-browser-update"
-STATUS_HELPER_PATH="$BIN_DIR/vessel-browser-status"
-SMART_LAUNCHER_PATH="$BIN_DIR/vessel-browser-launch"
-DESKTOP_ENTRY_PATH="$DESKTOP_DIR/vessel-browser.desktop"
+LAUNCHER_PATH="$BIN_DIR/speedline-browser"
+MCP_HELPER_PATH="$BIN_DIR/speedline-browser-mcp"
+UPDATE_HELPER_PATH="$BIN_DIR/speedline-browser-update"
+STATUS_HELPER_PATH="$BIN_DIR/speedline-browser-status"
+SMART_LAUNCHER_PATH="$BIN_DIR/speedline-browser-launch"
+DESKTOP_ENTRY_PATH="$DESKTOP_DIR/speedline-browser.desktop"
 
 info "Creating launcher at $LAUNCHER_PATH"
 cat >"$LAUNCHER_PATH" <<EOF
@@ -100,8 +100,8 @@ info "Creating update helper at $UPDATE_HELPER_PATH"
 cat >"$UPDATE_HELPER_PATH" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
-export VESSEL_INSTALL_DIR="$INSTALL_DIR"
-export VESSEL_BRANCH="$BRANCH"
+export SPEEDLINE_INSTALL_DIR="$INSTALL_DIR"
+export SPEEDLINE_BRANCH="$BRANCH"
 exec bash "$INSTALL_DIR/scripts/update-installation.sh" "\$@"
 EOF
 chmod +x "$UPDATE_HELPER_PATH"
@@ -110,10 +110,10 @@ info "Creating status helper at $STATUS_HELPER_PATH"
 cat >"$STATUS_HELPER_PATH" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
-export VESSEL_INSTALL_DIR="$INSTALL_DIR"
-export VESSEL_BIN_DIR="$BIN_DIR"
-export VESSEL_CONFIG_DIR="$CONFIG_DIR"
-export VESSEL_MCP_PORT="$MCP_PORT"
+export SPEEDLINE_INSTALL_DIR="$INSTALL_DIR"
+export SPEEDLINE_BIN_DIR="$BIN_DIR"
+export SPEEDLINE_CONFIG_DIR="$CONFIG_DIR"
+export SPEEDLINE_MCP_PORT="$MCP_PORT"
 exec bash "$INSTALL_DIR/scripts/status-installation.sh" "\$@"
 EOF
 chmod +x "$STATUS_HELPER_PATH"
@@ -122,9 +122,9 @@ info "Creating smart launcher at $SMART_LAUNCHER_PATH"
 cat >"$SMART_LAUNCHER_PATH" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
-export VESSEL_INSTALL_DIR="$INSTALL_DIR"
-export VESSEL_BIN_DIR="$BIN_DIR"
-export VESSEL_CONFIG_DIR="$CONFIG_DIR"
+export SPEEDLINE_INSTALL_DIR="$INSTALL_DIR"
+export SPEEDLINE_BIN_DIR="$BIN_DIR"
+export SPEEDLINE_CONFIG_DIR="$CONFIG_DIR"
 exec bash "$INSTALL_DIR/scripts/launch-installation.sh" "\$@"
 EOF
 chmod +x "$SMART_LAUNCHER_PATH"
@@ -171,7 +171,7 @@ while [[ \$# -gt 0 ]]; do
       ;;
     --help|-h)
       cat <<'HELP'
-Usage: vessel-browser-mcp [--format stdio|json|hermes|url|token] [--stdio] [--init]
+Usage: speedline-browser-mcp [--format stdio|json|hermes|url|token] [--stdio] [--init]
 
 Flags:
   --format <fmt>  Output format (default: stdio)
@@ -184,7 +184,7 @@ Flags:
   --init          Bootstrap auth token if none exists (used by install script)
 
 Formats:
-  stdio   MCP command snippet using vessel-browser-mcp --stdio (default)
+  stdio   MCP command snippet using speedline-browser-mcp --stdio (default)
   json    Generic MCP JSON snippet with Authorization header
   hermes  Hermes config.yaml snippet with Authorization header
   url     Raw MCP endpoint URL
@@ -204,8 +204,8 @@ if [[ "\$FORMAT" == "stdio" ]]; then
   cat <<JSON
 {
   "mcpServers": {
-    "vessel": {
-      "command": "vessel-browser-mcp",
+    "speedline": {
+      "command": "speedline-browser-mcp",
       "args": ["--stdio"]
     }
   }
@@ -254,7 +254,7 @@ if (!token && init) {
 }
 
 if (!token) {
-  process.stderr.write("No auth token found. Launch Vessel or re-run install to generate one.\n");
+  process.stderr.write("No auth token found. Launch Speedline Browser or re-run install to generate one.\n");
   process.exit(1);
 }
 
@@ -267,7 +267,7 @@ case "\$FORMAT" in
     cat <<JSON
 {
   "mcpServers": {
-    "vessel": {
+    "speedline": {
       "type": "http",
       "url": "\${ENDPOINT}",
       "headers": {
@@ -281,7 +281,7 @@ JSON
   hermes)
     cat <<YAML
 mcp_servers:
-  vessel:
+  speedline:
     url: "\${ENDPOINT}"
     headers:
       Authorization: "Bearer \${TOKEN}"
@@ -307,15 +307,15 @@ info "Creating desktop entry at $DESKTOP_ENTRY_PATH"
 cat >"$DESKTOP_ENTRY_PATH" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Vessel Browser
-Comment=Agent-first browser runtime
+Name=Speedline Browser
+Comment=AI browser for logistics automation
 Exec=$LAUNCHER_PATH %U
 Terminal=false
 Categories=Network;WebBrowser;Development;
 StartupNotify=true
 EOF
 
-info "Writing default Vessel settings"
+info "Writing default Speedline Browser settings"
 SETTINGS_PATH="$SETTINGS_PATH" MCP_PORT="$MCP_PORT" node <<'EOF'
 const fs = require("fs");
 const path = require("path");
@@ -368,9 +368,9 @@ fi
 
 cat <<EOF
 
-Vessel install complete.
+Speedline Browser install complete.
 
-Launch Vessel:
+Launch Speedline Browser:
   $LAUNCHER_PATH
 
 Default MCP endpoint:
@@ -393,19 +393,19 @@ You can print the snippet any time with:
 To check for source-install updates:
   $UPDATE_HELPER_PATH --check
 
-To update Vessel from source:
+To update Speedline Browser from source:
   $UPDATE_HELPER_PATH
 
-To inspect Vessel install and MCP status:
+To inspect Speedline Browser install and MCP status:
   $STATUS_HELPER_PATH
   $STATUS_HELPER_PATH --json
 
-To launch Vessel using the best available local install:
+To launch Speedline Browser using the best available local install:
   $SMART_LAUNCHER_PATH
   $SMART_LAUNCHER_PATH --dry-run
 
 Notes:
-  - Vessel must be running before your harness connects.
+  - Speedline Browser must be running before your harness connects.
   - The recommended stdio path reads auth from $MCP_AUTH_PATH, which is created on install or first launch.
   - Settings live at $SETTINGS_PATH
   - Bookmarks persist by default.

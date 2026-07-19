@@ -19,7 +19,7 @@ function writeLog(level: LogLevel, scope: string, args: unknown[]): void {
     return;
   }
 
-  const prefix = `[Vessel ${scope}]`;
+  const prefix = `[Speedline Browser ${scope}]`;
   switch (level) {
     case "debug":
       console.debug(prefix, ...args);

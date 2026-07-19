@@ -32,7 +32,7 @@ import type {
   TabState,
   RendererSettableSettingKey,
   RendererSettableSettings,
-  VesselSettings,
+  SpeedlineSettings,
 } from "../shared/types";
 import type { AutofillProfile, AutofillResult } from "../shared/autofill-types";
 import type {
@@ -417,10 +417,10 @@ const api = {
     set: <K extends RendererSettableSettingKey>(
       key: K,
       value: RendererSettableSettings[K],
-    ): Promise<VesselSettings> =>
+    ): Promise<SpeedlineSettings> =>
       ipcRenderer.invoke(Channels.SETTINGS_SET, key, value),
-    onUpdate: (cb: (settings: VesselSettings) => void): (() => void) => {
-      const handler = (_: unknown, settings: VesselSettings) => cb(settings);
+    onUpdate: (cb: (settings: SpeedlineSettings) => void): (() => void) => {
+      const handler = (_: unknown, settings: SpeedlineSettings) => cb(settings);
       ipcRenderer.on(Channels.SETTINGS_UPDATE, handler);
       return () =>
         ipcRenderer.removeListener(Channels.SETTINGS_UPDATE, handler);
@@ -855,4 +855,4 @@ const api = {
 
 contextBridge.exposeInMainWorld("vessel", api);
 
-export type VesselAPI = typeof api;
+export type SpeedlineAPI = typeof api;

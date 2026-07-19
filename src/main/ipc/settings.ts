@@ -20,7 +20,7 @@ import {
 import type {
   ApprovalMode,
   RendererSettableSettingKey,
-  VesselSettings,
+  SpeedlineSettings,
 } from "../../shared/types";
 import type { AgentRuntime } from "../agent/runtime";
 import type { TabManager } from "../tabs/tab-manager";
@@ -38,11 +38,11 @@ export function registerSettingsHandlers(
   runtime: AgentRuntime,
   sendToRendererViews: SendToRendererViews,
   getResearchOrchestrator: () => ResearchOrchestrator | null,
-): <K extends keyof VesselSettings>(key: K, value: VesselSettings[K]) => Promise<VesselSettings> {
-  const applySettingChange = async <K extends keyof VesselSettings>(
+): <K extends keyof SpeedlineSettings>(key: K, value: SpeedlineSettings[K]) => Promise<SpeedlineSettings> {
+  const applySettingChange = async <K extends keyof SpeedlineSettings>(
     key: K,
-    value: VesselSettings[K],
-  ): Promise<VesselSettings> => {
+    value: SpeedlineSettings[K],
+  ): Promise<SpeedlineSettings> => {
     const updatedSettings = setSetting(key, value);
     trackSettingChanged(key);
     if (key === "approvalMode") {

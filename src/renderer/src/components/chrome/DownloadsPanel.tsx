@@ -29,7 +29,7 @@ const DownloadsPanel: Component<{ open: boolean; onClose: () => void }> = (props
           <div class="downloads-panel-header">
             <div>
               <h2>Downloads</h2>
-              <p>Recent files saved by Vessel</p>
+              <p>Recent files saved by Speedline Browser</p>
             </div>
             <div class="downloads-panel-actions">
               <button onClick={async () => { await window.vessel.downloads.clear(); await load(); }}>Clear</button>

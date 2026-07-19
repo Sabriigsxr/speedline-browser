@@ -37,7 +37,7 @@ async function requestUrl(
       redirect: "follow",
       signal: controller.signal,
       headers: {
-        "user-agent": "Vessel/0.1.0 (+https://github.com/unmodeled-tyler/vessel-browser)",
+        "user-agent": "Speedline Browser/0.1.0 (+https://github.com/unmodeled-tyler/vessel-browser)",
       },
     });
     await response.body?.cancel().catch((err) => {

@@ -71,7 +71,7 @@ const SettingsAccount: Component<SettingsAccountProps> = (props) => {
             />
             <textarea
               class="settings-textarea settings-feedback-textarea"
-              placeholder="Tell us what happened, what you expected, or what would make Vessel better."
+              placeholder="Tell us what happened, what you expected, or what would make Speedline Browser better."
               value={feedbackMessage()}
               onInput={(event) => {
                 setFeedbackMessage(event.currentTarget.value);
@@ -108,9 +108,9 @@ const SettingsAccount: Component<SettingsAccountProps> = (props) => {
         </Show>
       </div>
 
-      {/* Vessel Premium */}
+      {/* Speedline Browser Premium */}
       <div class="settings-field">
-        <label class="settings-label">Vessel Premium</label>
+        <label class="settings-label">Speedline Browser Premium</label>
         <Show
           when={p.active()}
           fallback={

@@ -87,7 +87,7 @@ export function registerContentTools(
     {
       title: "Publish Agent Transcript",
       description:
-        "Publish or stream agent reasoning/status text into Vessel's in-browser transcript monitor. Intended for external harnesses that want to mirror live thinking into the browser UI.",
+        "Publish or stream agent reasoning/status text into Speedline Browser's in-browser transcript monitor. Intended for external harnesses that want to mirror live thinking into the browser UI.",
       inputSchema: {
         text: z.string().describe("Transcript text chunk to publish"),
         stream_id: z

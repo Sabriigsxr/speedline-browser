@@ -132,7 +132,7 @@ function openRouterRoutingOptions(
 export function buildOpenRouterAttributionHeaders(): Record<string, string> {
   return {
     'HTTP-Referer': 'https://github.com/unmodeled-tyler/vessel-browser',
-    'X-OpenRouter-Title': 'Vessel Browser',
+    'X-OpenRouter-Title': 'Speedline Browser Browser',
     'X-OpenRouter-Categories': 'personal-agent,general-chat',
   };
 }
@@ -515,7 +515,7 @@ export function formatOpenAICompatErrorMessage(
     return [
       message,
       'llama.cpp sets context size at server startup, not per request.',
-      `Vessel's agent prompt plus tool schema is about 6.5k tokens before browsing history, so run llama-server with`,
+      `Speedline Browser's agent prompt plus tool schema is about 6.5k tokens before browsing history, so run llama-server with`,
       `--ctx-size ${LLAMA_CPP_MIN_CTX_TOKENS} minimum (${LLAMA_CPP_RECOMMENDED_CTX_TOKENS} recommended).`,
     ].join(' ');
   }

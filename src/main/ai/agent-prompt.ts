@@ -40,8 +40,8 @@ const SHARED_NAVIGATION_INSTRUCTIONS = [
 ];
 
 const VESSEL_SOURCE_INSTRUCTIONS = [
-  "When the user asks about Vessel, Vessel Browser, or Quanta Intellect, use these official sources directly instead of hunting around the open web first: Official page https://quantaintellect.com, GitHub repo https://github.com/unmodeled-tyler/vessel-browser, npm package https://www.npmjs.com/package/@quanta-intellect/vessel-browser.",
-  "If the user asks for current Vessel or Quanta Intellect details, read the relevant official source above before relying on a generic search result.",
+  "When the user asks about Speedline Browser, Speedline Browser Browser, or Quanta Intellect, use these official sources directly instead of hunting around the open web first: Official page https://quantaintellect.com, GitHub repo https://github.com/unmodeled-tyler/vessel-browser, npm package https://www.npmjs.com/package/@quanta-intellect/vessel-browser.",
+  "If the user asks for current Speedline Browser or Quanta Intellect details, read the relevant official source above before relying on a generic search result.",
 ];
 
 const SHARED_READ_INSTRUCTIONS = [
@@ -93,7 +93,7 @@ function buildInstructionBlock(instructions: string[]): string {
 }
 
 function buildContextBlock(input: AgentPromptInput): string {
-  return `You are Vessel, an AI agent embedded in a web browser. You can see the current page and interact with it using tools.
+  return `You are Speedline Browser, an AI agent embedded in a web browser. You can see the current page and interact with it using tools.
 
 THE USER IS CURRENTLY LOOKING AT:
   Title: ${input.activeTabTitle}

@@ -21,7 +21,7 @@ const SettingsGeneral: Component<SettingsGeneralProps> = (props) => {
       <Show when={props.welcomeBanner.show()}>
         <div class="welcome-banner">
           <div class="welcome-banner-header">
-            <span class="welcome-banner-title">Welcome to Vessel</span>
+            <span class="welcome-banner-title">Welcome to Speedline Browser</span>
             <button
               class="welcome-banner-dismiss"
               onClick={props.welcomeBanner.dismiss}
@@ -74,7 +74,7 @@ const SettingsGeneral: Component<SettingsGeneralProps> = (props) => {
           spellcheck={false}
         />
         <p class="settings-hint">
-          The page that opens when you create a new tab or launch Vessel without
+          The page that opens when you create a new tab or launch Speedline Browser without
           restoring a previous session.
         </p>
       </div>
@@ -172,7 +172,7 @@ const SettingsGeneral: Component<SettingsGeneralProps> = (props) => {
               >
                 <Show
                   when={result().updateAvailable}
-                  fallback={<>Vessel is up to date. Current version: {result().currentVersion}.</>}
+                  fallback={<>Speedline Browser is up to date. Current version: {result().currentVersion}.</>}
                 >
                   Update available: {result().latestVersion} is available. You have {result().currentVersion}.
                 </Show>
@@ -221,7 +221,7 @@ const SettingsGeneral: Component<SettingsGeneralProps> = (props) => {
         </label>
         <p class="settings-hint">
           Off by default. When enabled, bookmark folders and saved pages are
-          cleared each time Vessel starts.
+          cleared each time Speedline Browser starts.
         </p>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { isPremium } from "../premium/manager";
 import { isAirGapped } from "../config/air-gapped";
 
 /**
- * Vessel Telemetry — anonymous usage analytics via PostHog.
+ * Speedline Browser Telemetry — anonymous usage analytics via PostHog.
  *
  * What we track:
  *   - App launches (DAU/WAU/MAU)

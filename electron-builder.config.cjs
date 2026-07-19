@@ -39,13 +39,13 @@ const win = buildStoreMsix
           arch: ["x64"],
         },
       ],
-      icon: "resources/vessel-icon.png",
+      icon: "resources/speedline-icon.png",
       artifactName: "${productName}-${version}-${arch}.${ext}",
     }
   : (() => {
       const config = {
         target: ["nsis"],
-        icon: "resources/vessel-icon.png",
+        icon: "resources/speedline-icon.png",
         artifactName: "${productName}-${version}-${arch}-setup.${ext}",
       };
 
@@ -68,8 +68,8 @@ const win = buildStoreMsix
     })();
 
 module.exports = {
-  appId: "com.quantaintellect.vessel",
-  productName: "Vessel",
+  appId: "com.speedline.browser",
+  productName: "Speedline Browser",
   asar: true,
   directories: {
     output: "dist",
@@ -78,29 +78,19 @@ module.exports = {
   files: ["out/**/*", "package.json"],
   extraResources: [
     {
-      from: "resources/vessel-icon.png",
-      to: "vessel-icon.png",
+      from: "resources/speedline-icon.png",
+      to: "speedline-icon.png",
     },
   ],
   linux: {
     target: ["AppImage", "deb"],
     category: "Network;WebBrowser;",
-    executableName: "vessel",
-    icon: "resources/vessel-icon.png",
+    executableName: "speedline-browser",
+    icon: "resources/speedline-icon.png",
     artifactName: "${productName}-${version}-${arch}.${ext}",
   },
   deb: {
-    packageName: "vessel",
-  },
-  mac: {
-    target: ["dmg", "zip"],
-    category: "public.app-category.productivity",
-    icon: "vessel-icon.icns",
-    mergeASARs: true,
-    artifactName: "${productName}-${version}-${arch}.${ext}",
-  },
-  dmg: {
-    artifactName: "${productName}-${version}-${arch}.${ext}",
+    packageName: "speedline-browser",
   },
   win,
   nsis: {
@@ -109,9 +99,9 @@ module.exports = {
     perMachine: false,
   },
   appx: {
-    applicationId: "QuantaIntellect.Vessel",
-    identityName: "QuantaIntellect.Vessel",
-    publisher: "CN=QuantaIntellect",
-    publisherDisplayName: "Quanta Intellect",
+    applicationId: "SpeedlineEgypt.SpeedlineBrowser",
+    identityName: "SpeedlineEgypt.SpeedlineBrowser",
+    publisher: "CN=Speedline Egypt",
+    publisherDisplayName: "Speedline Egypt",
   },
 };

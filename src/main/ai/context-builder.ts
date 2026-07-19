@@ -1783,7 +1783,7 @@ export function buildSummarizePrompt(page: PageContent): {
 
   return {
     system:
-      "You are Vessel, an AI browsing assistant. Analyze the provided web page context and provide a comprehensive summary. Use the structured page information (headings, navigation, interactive elements) to understand the page organization.",
+      "You are Speedline Browser, an AI browsing assistant. Analyze the provided web page context and provide a comprehensive summary. Use the structured page information (headings, navigation, interactive elements) to understand the page organization.",
     user: `${structuredContext}
 
 ## PAGE CONTENT
@@ -1804,7 +1804,7 @@ export function buildQuestionPrompt(
 
   return {
     system:
-      "You are Vessel, an AI browsing assistant. Use the provided page structure and content to answer questions accurately. You can reference specific elements by their labels or positions.",
+      "You are Speedline Browser, an AI browsing assistant. Use the provided page structure and content to answer questions accurately. You can reference specific elements by their labels or positions.",
     user: `${structuredContext}
 
 ## PAGE CONTENT
@@ -1825,7 +1825,7 @@ export function buildGeneralPrompt(query: string): {
 } {
   return {
     system:
-      "You are Vessel, an AI assistant embedded in a web browser. You can normally see the content of the page the user is viewing, but no page is currently active. Help the user with their browsing needs. Be concise and helpful.",
+      "You are Speedline Browser, an AI assistant embedded in a web browser. You can normally see the content of the page the user is viewing, but no page is currently active. Help the user with their browsing needs. Be concise and helpful.",
     user: query,
   };
 }

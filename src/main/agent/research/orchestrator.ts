@@ -185,7 +185,7 @@ function buildFallbackReport(
   );
   const executiveSummary =
     claimCount > 0
-      ? `The model's final synthesis response could not be parsed, so Vessel generated this sourced fallback from ${claimCount} extracted claim${claimCount === 1 ? "" : "s"} across ${sourceIndex.length} source${sourceIndex.length === 1 ? "" : "s"}.`
+      ? `The model's final synthesis response could not be parsed, so Speedline Browser generated this sourced fallback from ${claimCount} extracted claim${claimCount === 1 ? "" : "s"} across ${sourceIndex.length} source${sourceIndex.length === 1 ? "" : "s"}.`
       : `The model's final synthesis response could not be parsed, and no citeable claims were extracted from the research threads.`;
 
   return {

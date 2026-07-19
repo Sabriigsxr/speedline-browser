@@ -38,7 +38,7 @@ import {
 } from "./startup";
 import { createSplashWindow, closeSplash } from "./splash";
 import { getHighlightCount } from "./highlights/inject";
-import type { RuntimeHealthIssue, VesselSettings } from "../shared/types";
+import type { RuntimeHealthIssue, SpeedlineSettings } from "../shared/types";
 import * as highlightsManager from "./highlights/manager";
 import { createLogger } from "../shared/logger";
 import { sendSafe } from "./ipc/common";
@@ -53,7 +53,7 @@ let windowStateForShutdown: WindowState | null = null;
 function configureUserAgent(): void {
   const originalUA = session.defaultSession.getUserAgent();
   const maskedUA =
-    originalUA.replace(/ Electron\/[^\s]+/, "") + " Vessel/" + app.getVersion();
+    originalUA.replace(/ Electron\/[^\s]+/, "") + " Speedline Browser/" + app.getVersion();
   session.defaultSession.setUserAgent(maskedUA);
 }
 
@@ -71,7 +71,7 @@ function checkWritableUserData(userDataPath: string): RuntimeHealthIssue[] {
     issues.push({
       code: "user-data-not-writable",
       severity: "error",
-      title: "Vessel cannot write to its data directory",
+      title: "Speedline Browser cannot write to its data directory",
       detail:
         error instanceof Error ? error.message : "Unknown filesystem error.",
       action: `Check permissions for ${userDataPath}.`,
@@ -81,7 +81,7 @@ function checkWritableUserData(userDataPath: string): RuntimeHealthIssue[] {
 }
 
 function collectStartupIssues(
-  settings: VesselSettings,
+  settings: SpeedlineSettings,
   userDataPath: string,
 ): RuntimeHealthIssue[] {
   const issues = [
@@ -131,8 +131,8 @@ async function maybeShowStartupHealthDialog(
       health.mcp.status === "error"
         ? "warning"
         : "info",
-    title: "Vessel Startup Checks",
-    message: "Vessel launched with runtime warnings.",
+    title: "Speedline Browser Startup Checks",
+    message: "Speedline Browser launched with runtime warnings.",
     detail: lines.join("\n\n"),
   });
 }

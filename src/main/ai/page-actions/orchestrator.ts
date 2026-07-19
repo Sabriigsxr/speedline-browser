@@ -346,7 +346,7 @@ export async function executeAction(
 
   // Premium feature gate — return a helpful upgrade message for gated tools
   if (isToolGated(name)) {
-    return `This tool (${name}) requires Vessel Premium. Upgrade at Settings > Premium to unlock screenshot, session management, workflow tracking, and more.`;
+    return `This tool (${name}) requires Speedline Browser Premium. Upgrade at Settings > Premium to unlock screenshot, session management, workflow tracking, and more.`;
   }
 
   const wc = tab?.view.webContents;

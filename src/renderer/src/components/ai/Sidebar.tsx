@@ -25,7 +25,6 @@ import {
   renderKitPrompt,
 } from "../../lib/automation-kits";
 import { renderMarkdown } from "../../lib/markdown";
-import { isPremiumStatus } from "../../lib/premium";
 import {
   getBookmarkSearchMatch,
   normalizeBookmarkSearchText,
@@ -35,7 +34,6 @@ import type {
   Bookmark,
   BookmarkFolder,
   AutomationKit,
-  PremiumState,
 } from "../../../../shared/types";
 import { useScrollFade } from "../../lib/useScrollFade";
 import DropdownSelect from "../shared/DropdownSelect";
@@ -71,61 +69,6 @@ const MarkdownMessage = (props: { content: string }) => {
       innerHTML={html()}
       onClick={handleClick}
     />
-  );
-};
-
-type PremiumPromptKind = "premium_gate" | "iteration_limit";
-
-function getPremiumPromptKind(content: string): PremiumPromptKind | null {
-  if (content.includes("requires Vessel Premium")) {
-    return "premium_gate";
-  }
-  if (content.includes("Reached maximum tool call limit")) {
-    return "iteration_limit";
-  }
-  return null;
-}
-
-const PremiumPromptCard = (props: {
-  kind: PremiumPromptKind;
-  onStartTrial: () => void;
-  onOpenSettings: () => void;
-  compact?: boolean;
-}) => {
-  const title =
-    props.kind === "premium_gate"
-      ? "This workflow needs Premium"
-      : "Need a longer autonomous run?";
-  const body =
-    props.kind === "premium_gate"
-      ? "Unlock screenshots, saved sessions, workflow tracking, table extraction, and the credential vault with a 7-day free trial."
-      : "Free chats pause after 50 tool calls in a turn. Vessel Premium raises the ceiling so the agent can finish longer workflows without stopping.";
-
-  return (
-    <div
-      class="premium-inline-offer"
-      classList={{ compact: props.compact === true }}
-    >
-      <div class="premium-inline-kicker">Vessel Premium</div>
-      <div class="premium-inline-title">{title}</div>
-      <p class="premium-inline-copy">{body}</p>
-      <div class="premium-inline-actions">
-        <button
-          class="agent-primary-button premium-inline-primary"
-          type="button"
-          onClick={props.onStartTrial}
-        >
-          Start 7-day free trial — $5.99/mo after
-        </button>
-        <button
-          class="agent-control-button premium-inline-secondary"
-          type="button"
-          onClick={props.onOpenSettings}
-        >
-          View details
-        </button>
-      </div>
-    </div>
   );
 };
 
@@ -168,7 +111,6 @@ const Sidebar: Component<{ forceOpen?: boolean }> = (props) => {
     toggleSidebar,
     popOutSidebar,
     dockSidebar,
-    openSettings,
   } = useUI();
   const { activeTab, createTab } = useTabs();
   const history = useHistory();
@@ -200,17 +142,7 @@ const Sidebar: Component<{ forceOpen?: boolean }> = (props) => {
   const [slashSuggestionIndex, setSlashSuggestionIndex] = createSignal(0);
   const [highlightCount, setHighlightCount] = createSignal(0);
   const [highlightIndex, setHighlightIndex] = createSignal(-1);
-  const [premiumState, setPremiumState] = createSignal<PremiumState>({
-    status: "free",
-    customerId: "",
-    verificationToken: "",
-    email: "",
-    validatedAt: "",
-    expiresAt: "",
-  });
-  const trackedPremiumContexts = new Set<string>();
 
-  const isPremium = () => isPremiumStatus(premiumState().status);
   const allSkillKits = createMemo(() => [
     ...BUNDLED_KITS,
     ...installedSkillKits(),
@@ -245,95 +177,13 @@ const Sidebar: Component<{ forceOpen?: boolean }> = (props) => {
     }
   };
 
-  const trackPremiumContext = (
-    step:
-      | "chat_banner_viewed"
-      | "chat_banner_clicked"
-      | "premium_gate_seen"
-      | "premium_gate_clicked"
-      | "iteration_limit_seen"
-      | "iteration_limit_clicked",
-  ) => {
-    if (trackedPremiumContexts.has(step)) return;
-    trackedPremiumContexts.add(step);
-    void window.vessel.premium.trackContext(step).catch(() => {
-      trackedPremiumContexts.delete(step);
-    });
-  };
-
-  const openPremiumCheckout = (
-    step:
-      | "chat_banner_clicked"
-      | "premium_gate_clicked"
-      | "iteration_limit_clicked",
-  ) => {
-    trackPremiumContext(step);
-    void window.vessel.premium.checkout(premiumState().email || undefined);
-  };
-
-  const openPremiumDetails = () => {
-    void openSettings();
-  };
-
   onMount(() => {
-    void window.vessel.premium.getState().then(setPremiumState).catch(() => {
-      /* premium API unavailable */
-    });
-    const cleanup = window.vessel.premium.onUpdate(setPremiumState);
-    onCleanup(cleanup);
     void loadInstalledSkillKits();
   });
 
   createEffect(() => {
     slashSuggestions();
     setSlashSuggestionIndex(0);
-  });
-
-  const syncHighlightCount = async () => {
-    try {
-      const count = (await window.vessel.highlights.getCount()) ?? 0;
-      setHighlightCount(count);
-      if (count === 0) {
-        setHighlightIndex(-1);
-        return;
-      }
-      if (highlightIndex() >= count) {
-        setHighlightIndex(count - 1);
-      }
-    } catch {
-      /* ignore */
-    }
-  };
-
-  createEffect(() => {
-    if (sidebarTab() === "chat") {
-      void syncHighlightCount();
-    }
-  });
-
-  createEffect(() => {
-    if (sidebarTab() === "chat" && !isPremium()) {
-      trackPremiumContext("chat_banner_viewed");
-    }
-  });
-
-  createEffect(() => {
-    if (isPremium()) return;
-    for (const message of messages()) {
-      const kind = getPremiumPromptKind(message.content);
-      if (kind === "premium_gate") {
-        trackPremiumContext("premium_gate_seen");
-      } else if (kind === "iteration_limit") {
-        trackPremiumContext("iteration_limit_seen");
-      }
-    }
-
-    const streamingKind = getPremiumPromptKind(streamingText());
-    if (streamingKind === "premium_gate") {
-      trackPremiumContext("premium_gate_seen");
-    } else if (streamingKind === "iteration_limit") {
-      trackPremiumContext("iteration_limit_seen");
-    }
   });
 
   createEffect(() => {
@@ -2154,104 +2004,17 @@ const Sidebar: Component<{ forceOpen?: boolean }> = (props) => {
             <section class="agent-panel">
               <div class="agent-panel-header">
                 <div class="agent-panel-title">What Changed</div>
-                <div class="agent-panel-subtitle">
-                  {isPremium()
-                    ? "Page change timeline"
-                    : "Premium feature"}
-                </div>
+                <div class="agent-panel-subtitle">Page change timeline</div>
               </div>
-              <Show
-                when={isPremium()}
-                fallback={
-                  <div class="kit-upsell premium-chat-banner">
-                    <p class="kit-upsell-title">Vessel Premium</p>
-                    <p class="kit-upsell-body premium-chat-banner-body">
-                      The Diff timeline is a premium feature. Upgrade to see a
-                      full history of what changed on this page.
-                    </p>
-                    <div class="premium-inline-actions premium-chat-banner-actions">
-                      <button
-                        class="agent-primary-button premium-inline-primary"
-                        type="button"
-                        onClick={() =>
-                          void window.vessel.premium
-                            .checkout(premiumState().email || undefined)
-                            .catch(() => {
-                              /* ignore */
-                            })
-                        }
-                      >
-                        Start 7-day free trial — $5.99/mo after
-                      </button>
-                      <button
-                        class="agent-control-button premium-inline-secondary"
-                        type="button"
-                        onClick={openPremiumDetails}
-                      >
-                        See Premium
-                      </button>
-                    </div>
-                  </div>
-                }
-              >
-                <PageDiffTimeline />
-              </Show>
+              <PageDiffTimeline />
             </section>
           </Show>
 
           <Show when={sidebarTab() === "chat"}>
-            <Show when={!isPremium()}>
-              <div class="kit-upsell premium-chat-banner">
-                <p class="kit-upsell-title">Vessel Premium</p>
-                <p class="kit-upsell-body premium-chat-banner-body">
-                  Give the built-in agent a bigger toolbox and longer runway:
-                  screenshots, saved sessions, workflow tracking, table
-                  extraction, and up to 1,000 tool calls per turn.
-                </p>
-                <div class="premium-inline-actions premium-chat-banner-actions">
-                  <button
-                    class="agent-primary-button premium-inline-primary"
-                    type="button"
-                    onClick={() => openPremiumCheckout("chat_banner_clicked")}
-                  >
-                    Start 7-day free trial — $5.99/mo after
-                  </button>
-                  <button
-                    class="agent-control-button premium-inline-secondary"
-                    type="button"
-                    onClick={openPremiumDetails}
-                  >
-                    See Premium
-                  </button>
-                </div>
-              </div>
-            </Show>
             <For each={messages()}>
               {(msg) => (
                 <div class={`message message-${msg.role}`}>
                   <MarkdownMessage content={msg.content} />
-                  <Show
-                    when={
-                      msg.role === "assistant"
-                        ? getPremiumPromptKind(msg.content)
-                        : null
-                    }
-                  >
-                    {(kind) => (
-                      <PremiumPromptCard
-                        kind={kind()}
-                        compact
-                        onStartTrial={() =>
-                          openPremiumCheckout(
-                            kind() === "premium_gate"
-                              ? "premium_gate_clicked"
-                              : "iteration_limit_clicked",
-                          )
-                        }
-                        onOpenSettings={openPremiumDetails}
-                      />
-                    )}
-                  </Show>
                 </div>
               )}
             </For>
@@ -2276,22 +2039,6 @@ const Sidebar: Component<{ forceOpen?: boolean }> = (props) => {
                   >
                     <div>
                       <MarkdownMessage content={streamingText()} />
-                      <Show when={getPremiumPromptKind(streamingText())}>
-                        {(kind) => (
-                          <PremiumPromptCard
-                            kind={kind()}
-                            compact
-                            onStartTrial={() =>
-                              openPremiumCheckout(
-                                kind() === "premium_gate"
-                                  ? "premium_gate_clicked"
-                                  : "iteration_limit_clicked",
-                              )
-                            }
-                            onOpenSettings={openPremiumDetails}
-                          />
-                        )}
-                      </Show>
                       <div class="streaming-status">
                         <span class="streaming-pulse" aria-hidden="true" />
                         <span>Thinking</span>

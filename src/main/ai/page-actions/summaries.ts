@@ -240,7 +240,7 @@ export async function fetchArticleTextExtract(
       signal: controller.signal,
       headers: {
         Accept: "text/html,application/xhtml+xml",
-        "User-Agent": "VesselBrowser/0.1 read-page-fallback",
+        "User-Agent": "Speedline Browser/0.1 read-page-fallback",
       },
     });
     if (!response.ok) return null;
