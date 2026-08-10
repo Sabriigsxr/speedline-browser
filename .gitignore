@@ -121,3 +121,4 @@ scripts/cloudflare-worker/vessel-premium-api.js
 .claude/plan.md
 scripts/cloudflare-worker/vessel-premium-api.js
 tests/cloudflare-premium-worker.test.ts
+Mass-Mailer/
