@@ -85,11 +85,23 @@ See [docs/architecture.md](docs/architecture.md) for the full stack design and
 - [ ] Long-lived agent harness runtime (OpenClaw-style)
 - [ ] Deeper MCP tool surface (navigation, forms, downloads, auth)
 
-## 👤 Author
+## 👾 Meet the Author
 
-**Ahmed Sabry (GSXR-404)** — AI researcher · cybersecurity ninja · freight-tech builder
+**AHMED SABRY — aka GSXR-404** · AI researcher · cybersecurity ninja · freight-tech builder
 
-- GitHub: [@Sabriigsxr](https://github.com/Sabriigsxr)
+```
+PLAYER 1 — AHMED SABRY (GSXR-404)
+CLASS  : AI Researcher / Cybersecurity Ninja
+QUIRK  : builds smart logistics, hacks things for good,
+         and levels up the web — one repo at a time
+XP     : ████████████████░░ always grinding
+STATUS : giving browsers a brain, one agent at a time
+```
+
+Speedline is my answer to a simple question: *why are browsers built for humans first
+and agents second?* The web is getting automated — it deserves a better steering wheel.
+
+> 🌐 [github.com/Sabriigsxr](https://github.com/Sabriigsxr)
 
 ## 📄 License
 
